@@ -23,8 +23,6 @@ import {
 import { paths } from './paths';
 import { AdminRoute } from './admin-route';
 import { AdminLayout, AuthLayout, RootLayout } from '@/components';
-import { queryClient } from '@/lib';
-import { donationTypesQueryOptions, seasonsQueryOptions } from '@/api';
 
 export const router = createBrowserRouter([
   {
@@ -33,7 +31,6 @@ export const router = createBrowserRouter([
       {
         path: paths.home,
         element: <HomePage />,
-        loader: () => queryClient.query(seasonsQueryOptions),
       },
       {
         path: paths.admins,
@@ -46,7 +43,6 @@ export const router = createBrowserRouter([
       {
         path: paths.donate,
         element: <DonationsPage />,
-        loader: () => queryClient.query(donationTypesQueryOptions),
       },
       {
         path: paths.donationsResult,
